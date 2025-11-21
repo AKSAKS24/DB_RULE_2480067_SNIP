@@ -1,0 +1,9 @@
+[
+    {
+        "pgm_name": "ZTEST",
+        "inc_name": "ZINC",
+        "type": "PROG",
+        "name": "MAIN",
+        "code": "REPORT ztest.\nSELECT * FROM mara.\nCALL FUNCTION 'BAPI_MATERIAL_GET_DETAIL'.\nSUBMIT /BGLOCS/FI_CFS.\nWRITE: / 'Processing completed'.\nIF sy-subrc = 0.\n  SUBMIT J_1GGL000.\nENDIF.\nPERFORM frm_skip_report.\nSUBMIT RFASLD20.\nCALL FUNCTION 'BAPI_SOMETHING'.\nDATA lv_value TYPE i.\nlv_value = 10.\nWRITE lv_value."
+    }
+]
